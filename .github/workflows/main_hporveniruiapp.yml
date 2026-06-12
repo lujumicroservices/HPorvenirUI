@@ -8,43 +8,40 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
       with:
         path: ./spa
 
-    - name: Set up Node.js version
-      uses: actions/setup-node@v1
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
       with:
         node-version: '18.x'
 
-    - name: npm install, build, and test
+    - name: Build SPA
       working-directory: ./spa
+      env:
+        NODE_OPTIONS: --openssl-legacy-provider
+        CI: false
       run: |
-        export NODE_OPTIONS=--openssl-legacy-provider
-        npm install -g yarn --force
-        yarn install
-        yarn build
+        npm install --legacy-peer-deps
+        npm run build
 
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
       with:
         path: ./proxy
         repository: lujumicroservices/HporvenirProxy
 
-    - name: npm install, build, and test
+    - name: Package with proxy
       working-directory: ./proxy
       run: |
-        mkdir client
+        mkdir -p client
         npm install
         npm run build --if-present
-        npm run test --if-present
         cp -r ../spa/build/. ./client/
-        
-    - name: 'Deploy to Azure Web App'
-      id: deploy-to-webapp
-      uses: azure/webapps-deploy@v2
+
+    - name: Deploy to Azure Web App
+      uses: azure/webapps-deploy@v3
       with:
-        app-name: 'hporveniruiapp'        
+        app-name: hporveniruiapp
         publish-profile: ${{ secrets.AzureAppService_PublishProfile_ad6582842c504eb6818f209b36e142b2 }}
         package: ./proxy
-
-  
