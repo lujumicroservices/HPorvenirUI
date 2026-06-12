@@ -9,6 +9,40 @@ import auth0Service from 'app/services/auth0Service';
 import firebaseService from 'app/services/firebaseService';
 import jwtService from 'app/services/jwtService';
 
+export const normalizeJwtUser = apiUser => {
+	if (!apiUser) {
+		return {
+			role: [],
+			from: 'jwt',
+			data: {
+				displayName: 'Usuario',
+				photoURL: '',
+				email: '',
+				shortcuts: []
+			}
+		};
+	}
+
+	if (apiUser.data) {
+		return apiUser;
+	}
+
+	const roleValue = apiUser.role ?? apiUser.roles ?? 'user';
+	const role = Array.isArray(roleValue) ? roleValue : [roleValue];
+
+	return {
+		...apiUser,
+		role,
+		from: apiUser.from || 'jwt',
+		data: {
+			displayName: apiUser.userName || apiUser.displayName || apiUser.name || apiUser.email || 'Usuario',
+			photoURL: apiUser.photoURL || '',
+			email: apiUser.email || '',
+			shortcuts: apiUser.shortcuts || []
+		}
+	};
+};
+
 export const setUserDataAuth0 = tokenData => async dispatch => {
 	const user = {
 		role: ['admin'],
@@ -70,20 +104,22 @@ export const createUserSettingsFirebase = authUser => async (dispatch, getState)
 };
 
 export const setUserData = user => async (dispatch, getState) => {
+	const normalizedUser = user?.data ? user : normalizeJwtUser(user);
+
 	/*
         You can redirect the logged-in user to a specific route depending on his role
          */
 
 	history.location.state = {
-		redirectUrl: user.redirectUrl // for example 'apps/academy'
+		redirectUrl: normalizedUser.redirectUrl // for example 'apps/academy'
 	};
 
 	/*
     Set User Settings
      */
-	// dispatch(setDefaultSettings(user.data.settings));
+	// dispatch(setDefaultSettings(normalizedUser.data.settings));
 
-	dispatch(setUser(user));
+	dispatch(setUser(normalizedUser));
 };
 
 export const updateUserSettings = settings => async (dispatch, getState) => {

@@ -1,5 +1,4 @@
 import AppBar from '@material-ui/core/AppBar';
-import Avatar from '@material-ui/core/Avatar';
 import { makeStyles } from '@material-ui/core/styles';
 import Typography from '@material-ui/core/Typography';
 import clsx from 'clsx';
@@ -7,45 +6,41 @@ import { useSelector } from 'react-redux';
 
 const useStyles = makeStyles(theme => ({
 	root: {
-		'&.user': {
-			'& .username, & .email': {
-				transition: theme.transitions.create('opacity', {
-					duration: theme.transitions.duration.shortest,
-					easing: theme.transitions.easing.easeInOut
-				})
-			}
-		}
+		backgroundColor: theme.palette.primary.main,
+		color: theme.palette.primary.contrastText
 	},
-	avatar: {
-		background: theme.palette.background.default,
-		transition: theme.transitions.create('all', {
-			duration: theme.transitions.duration.shortest,
-			easing: theme.transitions.easing.easeInOut
-		}),
-		bottom: 0,
-		'& > img': {
-			borderRadius: '50%'
-		}
+	label: {
+		opacity: 0.85,
+		fontSize: '1.1rem',
+		textTransform: 'uppercase',
+		letterSpacing: '0.04em'
+	},
+	username: {
+		fontSize: '1.4rem',
+		fontWeight: 600
 	}
 }));
 
+function getUserName(user) {
+	return user?.data?.displayName || user?.userName || user?.email || 'Usuario';
+}
+
 function UserNavbarHeader(props) {
 	const user = useSelector(({ auth }) => auth.user);
-
 	const classes = useStyles();
 
 	return (
 		<AppBar
 			position="static"
-			color="primary"
+			elevation={0}
 			classes={{ root: classes.root }}
-			className="user relative flex flex-col items-center justify-center pt-24 pb-64 mb-32 z-0 shadow-0"
+			className={clsx('user relative flex flex-col items-start justify-center px-16 py-12 mx-12 mb-8 rounded-8 z-0')}
 		>
-			<Typography className=" whitespace-nowrap mb-4" color="inherit">
-				usuario:
+			<Typography className={clsx(classes.label, 'mb-4')} color="inherit">
+				Usuario
 			</Typography>
-			<Typography className="username text-18 whitespace-nowrap font-semibold mb-4" color="inherit">
-				{user.name}
+			<Typography className={classes.username} color="inherit">
+				{getUserName(user)}
 			</Typography>
 		</AppBar>
 	);

@@ -1,6 +1,7 @@
 import { makeStyles } from '@material-ui/core/styles';
 import Typography from '@material-ui/core/Typography';
 import clsx from 'clsx';
+import { useState } from 'react';
 
 const useStyles = makeStyles(theme => ({
 	root: {
@@ -10,30 +11,34 @@ const useStyles = makeStyles(theme => ({
 				easing: theme.transitions.easing.easeInOut
 			})
 		},
-		'& .react-badge, & .logo-text': {
+		'& .logo-text': {
 			transition: theme.transitions.create('opacity', {
 				duration: theme.transitions.duration.shortest,
 				easing: theme.transitions.easing.easeInOut
-			})
+			}),
+			color: theme.palette.primary.main,
+			lineHeight: 1.2
 		}
-	},
-	reactBadge: {
-		backgroundColor: '#121212',
-		color: '#61DAFB'
 	}
 }));
 
 function Logo() {
 	const classes = useStyles();
+	const [logoError, setLogoError] = useState(false);
 
 	return (
 		<div className={clsx(classes.root, 'flex items-center')}>
-			<img
-				className="logo-icon"
-				style={{ height: '50px' }}
-				src="assets/images/logos/porvenir_heme.png"
-				alt="logo"
-			/>
+			{!logoError ? (
+				<img
+					className="logo-icon"
+					style={{ height: '50px' }}
+					src="assets/images/logos/porvenir_heme.png"
+					alt="Hemeroteca El Porvenir"
+					onError={() => setLogoError(true)}
+				/>
+			) : (
+				<Typography className="logo-text font-semibold text-14 md:text-16">Hemeroteca El Porvenir</Typography>
+			)}
 		</div>
 	);
 }

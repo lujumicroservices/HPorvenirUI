@@ -49,13 +49,13 @@ export const defaultThemeOptions = {
 		MuiButton: {
 			root: {
 				textTransform: 'none',
-				borderRadius: '18px'
+				borderRadius: '8px'
 			},
 			sizeSmall: {
-				borderRadius: '15px'
+				borderRadius: '6px'
 			},
 			sizeLarge: {
-				borderRadius: '21px'
+				borderRadius: '10px'
 			},
 			contained: {
 				boxShadow: 'none',

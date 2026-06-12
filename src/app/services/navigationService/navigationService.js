@@ -2,6 +2,26 @@ import FuseUtils from '@fuse/utils/FuseUtils';
 import axios from 'axios';
 import storageService from '../storageService';
 
+const DAY_CACHE_PREFIX = 'day_';
+const API_CACHE_VERSION_KEY = 'hporvenir_webapi_cache_version';
+
+function clearDayCacheIfApiChanged() {
+	const currentApi = process.env.REACT_APP_WEBAPI || '';
+	const cachedApi = localStorage.getItem(API_CACHE_VERSION_KEY);
+
+	if (cachedApi === currentApi) {
+		return;
+	}
+
+	Object.keys(localStorage)
+		.filter(key => key.startsWith(DAY_CACHE_PREFIX))
+		.forEach(key => localStorage.removeItem(key));
+
+	localStorage.setItem(API_CACHE_VERSION_KEY, currentApi);
+}
+
+clearDayCacheIfApiChanged();
+
 class NavigationService extends FuseUtils.EventEmitter {
 	monthsMap = {
 		0: 'Enero',
@@ -144,18 +164,61 @@ class NavigationService extends FuseUtils.EventEmitter {
 		});
 	};
 
-	loadDay = (year, month, day) => {
-		if (storageService.getItem(`day_${year}_${month}_${day}`) === null) {
-			return new Promise((resolve, reject) => {
-				axios.get(`${process.env.REACT_APP_WEBAPI}navigation/day/${year}/${month}/${day}`).then(response => {
-					storageService.setItem(`day_${year}_${month}_${day}`, response.data);
-					resolve(response.data);
-				});
-			});
+	isShareKeyExpired = shareKey => {
+		if (!shareKey) {
+			return true;
 		}
-		return new Promise((resolve, reject) => {
-			resolve(JSON.parse(storageService.getItem(`day_${year}_${month}_${day}`)));
-		});
+
+		const match = shareKey.match(/(?:\?|&)se=([^&]+)/i);
+		if (!match) {
+			return false;
+		}
+
+		const expiry = new Date(decodeURIComponent(match[1]));
+		return !Number.isNaN(expiry.getTime()) && expiry <= new Date();
+	};
+
+	getShareKeyExpiry = shareKey => {
+		if (!shareKey) {
+			return null;
+		}
+
+		const match = shareKey.match(/(?:\?|&)se=([^&]+)/i);
+		if (!match) {
+			return null;
+		}
+
+		const expiry = new Date(decodeURIComponent(match[1]));
+		return Number.isNaN(expiry.getTime()) ? null : expiry;
+	};
+
+	loadDay = (year, month, day, forceRefresh = false) => {
+		const cacheKey = `day_${year}_${month}_${day}`;
+
+		if (!forceRefresh) {
+			const cached = localStorage.getItem(cacheKey);
+			if (cached) {
+				try {
+					const data = JSON.parse(cached);
+					if (!this.isShareKeyExpired(data.shareKey)) {
+						return Promise.resolve(data);
+					}
+				} catch (error) {
+					localStorage.removeItem(cacheKey);
+				}
+			}
+		}
+
+		return axios
+			.get(`${process.env.REACT_APP_WEBAPI}navigation/day/${year}/${month}/${day}`)
+			.then(response => {
+				localStorage.setItem(cacheKey, JSON.stringify(response.data));
+				return response.data;
+			});
+	};
+
+	clearDayCache = (year, month, day) => {
+		localStorage.removeItem(`day_${year}_${month}_${day}`);
 	};
 
 	loadPage = page => {

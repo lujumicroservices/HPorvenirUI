@@ -1,15 +1,38 @@
 const settingsConfig = {
 	layout: {
-		style: 'layout2', // layout1 layout2 layout3
-		config: {} // checkout default layout configs at app/fuse-layouts for example  app/fuse-layouts/layout1/Layout1Config.js
+		style: 'layout1',
+		config: {
+			mode: 'container',
+			containerWidth: 1570,
+			navbar: {
+				display: true,
+				style: 'style-2',
+				folded: false,
+				position: 'left'
+			},
+			toolbar: {
+				display: true,
+				style: 'fixed'
+			},
+			footer: {
+				display: true,
+				style: 'static'
+			},
+			leftSidePanel: {
+				display: false
+			},
+			rightSidePanel: {
+				display: false
+			}
+		}
 	},
 	customScrollbars: true,
-	direction: 'ltr', // rtl, ltr
+	direction: 'ltr',
 	theme: {
-		main: 'light8',
-		navbar: 'light8',
-		toolbar: 'mainThemeLight',
-		footer: 'mainThemeDark'
+		main: 'porvenir',
+		navbar: 'porvenir',
+		toolbar: 'porvenir',
+		footer: 'porvenir'
 	}
 };
 

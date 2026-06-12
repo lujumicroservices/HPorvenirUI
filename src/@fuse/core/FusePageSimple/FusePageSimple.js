@@ -1,5 +1,6 @@
 import FuseScrollbars from '@fuse/core/FuseScrollbars';
 import { makeStyles } from '@material-ui/core/styles';
+import { fade } from '@material-ui/core/styles/colorManipulator';
 import clsx from 'clsx';
 import * as PropTypes from 'prop-types';
 import { forwardRef, useImperativeHandle, memo, useRef } from 'react';
@@ -44,7 +45,12 @@ const useStyles = makeStyles(theme => ({
 		display: 'flex',
 		color: theme.palette.primary.contrastText,
 		backgroundColor: theme.palette.primary.dark,
-		backgroundImage: 'url(assets/images/10portadaswallpaperGRISES_wb.jpg)'
+		backgroundImage: `linear-gradient(${fade(theme.palette.primary.dark, 0.78)}, ${fade(
+			theme.palette.primary.dark,
+			0.78
+		)}), url(assets/images/10portadaswallpaperGRISES_wb.jpg)`,
+		backgroundSize: 'cover',
+		backgroundPosition: 'center'
 	},
 	topBg: {
 		position: 'absolute',

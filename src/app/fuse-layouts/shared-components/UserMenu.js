@@ -11,9 +11,28 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { logoutUser } from 'app/auth/store/userSlice';
 
+function getDisplayName(user) {
+	return user?.data?.displayName || user?.userName || user?.email || 'Usuario';
+}
+
+function getInitial(user) {
+	const name = getDisplayName(user);
+	return name.charAt(0).toUpperCase();
+}
+
+function getRoleLabel(user) {
+	if (!user?.role || user.role.length === 0) {
+		return 'Invitado';
+	}
+
+	return Array.isArray(user.role) ? user.role.join(', ') : String(user.role);
+}
+
 function UserMenu(props) {
 	const dispatch = useDispatch();
 	const user = useSelector(({ auth }) => auth.user);
+	const isGuest = !user?.role || user.role.length === 0;
+	const displayName = getDisplayName(user);
 
 	const [userMenu, setUserMenu] = useState(null);
 
@@ -30,18 +49,17 @@ function UserMenu(props) {
 			<Button className="min-h-40 min-w-40 px-0 md:px-16 py-0 md:py-6" onClick={userMenuClick}>
 				<div className="hidden md:flex flex-col mx-4 items-end">
 					<Typography component="span" className="font-semibold flex">
-						{user.data.displayName}
+						{displayName}
 					</Typography>
 					<Typography className="text-11 font-medium capitalize" color="textSecondary">
-						{user.role.toString()}
-						{(!user.role || (Array.isArray(user.role) && user.role.length === 0)) && 'Guest'}
+						{getRoleLabel(user)}
 					</Typography>
 				</div>
 
-				{user.data.photoURL ? (
+				{user?.data?.photoURL ? (
 					<Avatar className="md:mx-4" alt="user photo" src={user.data.photoURL} />
 				) : (
-					<Avatar className="md:mx-4">{user.data.displayName[0]}</Avatar>
+					<Avatar className="md:mx-4">{getInitial(user)}</Avatar>
 				)}
 			</Button>
 
@@ -61,34 +79,20 @@ function UserMenu(props) {
 					paper: 'py-8'
 				}}
 			>
-				{!user.role || user.role.length === 0 ? (
-					<>
-						<MenuItem component={Link} to="/login" role="button">
-							<ListItemIcon className="min-w-40">
-								<Icon>lock</Icon>
-							</ListItemIcon>
-							<ListItemText primary="Login" />
-						</MenuItem>
-						<MenuItem component={Link} to="/register" role="button">
-							<ListItemIcon className="min-w-40">
-								<Icon>person_add</Icon>
-							</ListItemIcon>
-							<ListItemText primary="Register" />
-						</MenuItem>
-					</>
+				{isGuest ? (
+					<MenuItem component={Link} to="/login" role="button" onClick={userMenuClose}>
+						<ListItemIcon className="min-w-40">
+							<Icon>lock</Icon>
+						</ListItemIcon>
+						<ListItemText primary="Iniciar sesión" />
+					</MenuItem>
 				) : (
 					<>
-						<MenuItem component={Link} to="/pages/profile" onClick={userMenuClose} role="button">
+						<MenuItem component={Link} to="/tarifas" onClick={userMenuClose} role="button">
 							<ListItemIcon className="min-w-40">
-								<Icon>account_circle</Icon>
+								<Icon>payments</Icon>
 							</ListItemIcon>
-							<ListItemText primary="My Profile" />
-						</MenuItem>
-						<MenuItem component={Link} to="/apps/mail" onClick={userMenuClose} role="button">
-							<ListItemIcon className="min-w-40">
-								<Icon>mail</Icon>
-							</ListItemIcon>
-							<ListItemText primary="Inbox" />
+							<ListItemText primary="Tarifas" />
 						</MenuItem>
 						<MenuItem
 							onClick={() => {
@@ -99,7 +103,7 @@ function UserMenu(props) {
 							<ListItemIcon className="min-w-40">
 								<Icon>exit_to_app</Icon>
 							</ListItemIcon>
-							<ListItemText primary="Logout" />
+							<ListItemText primary="Cerrar sesión" />
 						</MenuItem>
 					</>
 				)}

@@ -1,7 +1,6 @@
 import React, { memo, useState, useEffect, useRef } from 'react';
 import FusePageSimple from '@fuse/core/FusePageSimple';
-import { makeStyles, withStyles, createMuiTheme, ThemeProvider } from '@material-ui/core/styles';
-import { lightBlue } from "@material-ui/core/colors";
+import { makeStyles, withStyles } from '@material-ui/core/styles';
 import Paper from '@material-ui/core/Paper';
 import { motion } from 'framer-motion';
 import Icon from '@material-ui/core/Icon';
@@ -30,36 +29,6 @@ import _ from 'lodash';
 import { MuiPickersUtilsProvider, KeyboardTimePicker, KeyboardDatePicker } from '@material-ui/pickers';
 import SearchTableHeader from './searchResultsHeader';
 import DialogSearchViewer from './searchDisplay';
-
-const defaultMaterialTheme = createMuiTheme({
-	palette: {
-		primary: {
-		  main: '#32AFF2'
-		}
-	},
-	overrides: {
-		MuiButton: {
-		  root: {
-			borderRadius:100,
-			backgroundColor: 'white',
-			marginBottom: '10px',
-			'& span': {
-				'& h6': {
-					color: 'black',
-					margin: '5px'		
-				},
-				'& h4': {
-					color: 'black',
-					margin: '5px'		
-				}
-			}			
-		  },		  
-		  textPrimary: {
-			color: 'black'
-		  }
-		}		
-	  },
-	});
 
 const BootstrapInput = withStyles(theme => ({
 	root: {
@@ -129,12 +98,11 @@ const HeaderFormControl = withStyles({
 	}
 })(FormControl);
 
-const useStyles = makeStyles({
+const useStyles = makeStyles(theme => ({
 	layoutRoot: {},
 	search: {
 		display: 'flex',
-		alignItems: 'center',
-		color: 'red'
+		alignItems: 'center'
 	},
 	loader: {
 		height: '30%',
@@ -146,9 +114,9 @@ const useStyles = makeStyles({
 		minWidth: '300px'
 	},
 	calendar: {
-		color:'red'
+		color: theme.palette.primary.main
 	}
-});
+}));
 
 function SimpleFullWidthSample() {
 	const viewerRef = useRef();
@@ -197,7 +165,6 @@ function SimpleFullWidthSample() {
 		return (
 			<>
 				<HeaderFormControl className={classes.margin}>
-				<ThemeProvider theme={defaultMaterialTheme}>
 					<KeyboardDatePicker
 						className={classes.calendar}
 						margin="normal"
@@ -210,14 +177,12 @@ function SimpleFullWidthSample() {
 							'aria-label': 'change date'
 						}}
 					/>
-					</ThemeProvider>
 				</HeaderFormControl>
 				<HeaderFormControl className={classes.margin}>
-				<ThemeProvider theme={defaultMaterialTheme}>
 					<KeyboardDatePicker
 						className={classes.calendar}
 						margin="normal"
-						id="date-picker-dialog"
+						id="date-picker-dialog-end"
 						label="Fecha Final"
 						format="yyyy/MM/dd"
 						value={endDate}
@@ -226,7 +191,6 @@ function SimpleFullWidthSample() {
 							'aria-label': 'change date'
 						}}
 					/>
-					</ThemeProvider>
 				</HeaderFormControl>
 			</>
 		);

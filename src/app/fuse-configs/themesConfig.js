@@ -7,6 +7,12 @@ const lightText = {
 	disabled: 'rgb(149, 156, 169)'
 };
 
+const porvenirText = {
+	primary: 'rgb(26, 26, 26)',
+	secondary: 'rgb(92, 92, 92)',
+	disabled: 'rgb(156, 163, 175)'
+};
+
 const darkText = {
 	primary: 'rgb(255,255,255)',
 	secondary: 'rgb(247, 251, 255)',
@@ -705,6 +711,33 @@ const themesConfig = {
 				paper: fuseDark[400],
 				default: fuseDark[500]
 			},
+			error: red
+		},
+		status: {
+			danger: 'orange'
+		}
+	},
+	porvenir: {
+		palette: {
+			type: 'light',
+			text: porvenirText,
+			primary: {
+				light: '#7EC8F0',
+				main: '#4FB3E8',
+				dark: '#0072BC',
+				contrastText: '#FFFFFF'
+			},
+			secondary: {
+				light: '#FFD166',
+				main: '#F5A623',
+				dark: '#D4890A',
+				contrastText: '#1A1A1A'
+			},
+			background: {
+				paper: '#FFFFFF',
+				default: '#F4F7FA'
+			},
+			divider: 'rgba(79, 179, 232, 0.18)',
 			error: red
 		},
 		status: {

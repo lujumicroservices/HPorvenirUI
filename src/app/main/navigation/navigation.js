@@ -40,10 +40,18 @@ const useStyles = makeStyles(theme => ({
 		textAlign: 'center'
 	},
 	header: {
-		color: 'white'
+		color: theme.palette.primary.contrastText
+	},
+	menuButton: {
+		backgroundColor: theme.palette.secondary.main,
+		color: theme.palette.secondary.contrastText,
+		padding: 5,
+		'&:hover': {
+			backgroundColor: theme.palette.secondary.dark
+		}
 	},
 	activeMonth: {
-		color: 'white'
+		color: theme.palette.primary.contrastText
 	},
 	listItem: {
 		color: 'inherit!important',
@@ -75,7 +83,8 @@ const useStyles = makeStyles(theme => ({
 		width: '200px',
 		marginLeft: '20px',
 		'& .yearsHeader': {
-			backgroundColor: theme.palette.secondary.dark,
+			backgroundColor: theme.palette.primary.main,
+			color: theme.palette.primary.contrastText,
 			pointerEvents: 'none',
 			'border-top-right-radius': '20px',
 			'border-top-left-radius': '20px'
@@ -173,7 +182,7 @@ function SimpleLeftSidebar3Sample() {
 					<div className="flex items-center p-24 px-12">
 						<Hidden lgUp>
 							<IconButton
-								style={{ backgroundColor: '#FED441', padding: '5px' }}
+								className={classes.menuButton}
 								onClick={ev => pageLayout.current.toggleLeftSidebar()}
 								aria-label="open left sidebar"
 							>

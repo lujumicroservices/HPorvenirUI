@@ -29,14 +29,34 @@ const useStyles = makeStyles(theme => ({
 		}
 	},
 	header: {
-		color: 'white'
+		color: theme.palette.primary.contrastText
 	},
 	mailform: {
 		width: '80%',
-		paddingTop: '20px',
-		paddingBottom: '20px',
-		paddingLeft: '100px',
-		paddingRight: '100px'
+		maxWidth: 960,
+		paddingTop: theme.spacing(3),
+		paddingBottom: theme.spacing(3),
+		paddingLeft: theme.spacing(6),
+		paddingRight: theme.spacing(6),
+		backgroundColor: theme.palette.background.paper,
+		boxShadow: theme.shadows[2]
+	},
+	sectionTitle: {
+		color: theme.palette.text.primary,
+		fontWeight: 600,
+		marginBottom: theme.spacing(2)
+	},
+	priceHighlight: {
+		color: theme.palette.secondary.main,
+		fontWeight: 600
+	},
+	contactLink: {
+		color: theme.palette.primary.main,
+		fontWeight: 500,
+		textDecoration: 'none',
+		'&:hover': {
+			textDecoration: 'underline'
+		}
 	},
 	contactContainer: {
 		display: 'flex',
@@ -151,10 +171,11 @@ function Tarifas() {
 						className={classes.snackcontact}
 					/>
 
-					<h4>PRECIOS DE SUSCRIPCION PARA HEMEROTECA</h4>
-					<br />
+					<Typography variant="h6" className={classes.sectionTitle}>
+						PRECIOS DE SUSCRIPCION PARA HEMEROTECA
+					</Typography>
 
-					<Card className={classes.mailform}>
+					<Card className={classes.mailform} elevation={2}>
 						<div className="flex justify-around">
 							<div>
 								<div className="grid grid-cols-2">
@@ -164,12 +185,12 @@ function Tarifas() {
 
 								<div className="grid grid-cols-2">
 									<div>ANUAL</div>
-									<div>$ 5,220.00 NETO</div>
+									<div className={classes.priceHighlight}>$ 5,220.00 NETO</div>
 								</div>
-								<div>Vigencia  al 31 de Diciembre de 2024</div>
+								<div>Vigencia al 31 de Diciembre de 2024</div>
 
 								<div className="pt-6">
-									<div className='font-bold'>DATOS BANCARIOS</div>
+									<div className="font-bold">DATOS BANCARIOS</div>
 									<div className="pt-6">
 										<div className="grid grid-cols-2">
 											<div>NOMBRE</div>
@@ -185,9 +206,13 @@ function Tarifas() {
 										</div>
 
 										<div className="pt-6">
-										<p>	 A NOMBRE DE EDITORIAL EL PORVENIR SA DE CV </p> 
-<p>Cuando este el pago envíar el comprobante y datos para facturar  y también usuario y contraseña que quiere poner al siguiente correo publicidad.porvenir@gmail.com se tardan de un día a dos días en darlo de alta cualquier duda estamos a sus ordenes
-						</p> 
+											<p>A NOMBRE DE EDITORIAL EL PORVENIR SA DE CV</p>
+											<p>
+												Cuando este el pago envíar el comprobante y datos para facturar y
+												también usuario y contraseña que quiere poner al siguiente correo
+												publicidad.porvenir@gmail.com se tardan de un día a dos días en darlo de
+												alta cualquier duda estamos a sus ordenes
+											</p>
 										</div>
 									</div>
 								</div>
@@ -198,7 +223,9 @@ function Tarifas() {
 						</div>
 
 						<div className="pt-20 flex justify-center">
-							<Link to={{ pathname: '/contact' }}>Contacto</Link>
+							<Link className={classes.contactLink} to={{ pathname: '/contact' }}>
+								Contacto
+							</Link>
 						</div>
 					</Card>
 				</div>

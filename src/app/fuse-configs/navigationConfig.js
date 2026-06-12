@@ -35,6 +35,15 @@ const navigationConfig = [
 				url: '/search'
 			},
 			{
+				id: 'tarifas-component',
+				title: 'Tarifas',
+				translate: 'TARIFAS',
+				type: 'item',
+				icon: 'payments',
+				auth: authRoles.user,
+				url: '/tarifas'
+			},
+			{
 				id: 'help-component',
 				title: 'Help',
 				translate: 'HELP',
@@ -53,6 +62,15 @@ const navigationConfig = [
 				url: '/contact'
 			},
 			{
+				id: 'who-component',
+				title: 'Who',
+				translate: 'WHO',
+				type: 'item',
+				icon: 'info',
+				auth: authRoles.user,
+				url: '/who'
+			},
+			{
 				id: 'contact-admin',
 				title: 'Admin',
 				translate: 'ADMIN',
@@ -60,24 +78,6 @@ const navigationConfig = [
 				icon: 'groups',
 				auth: authRoles.superadmin,
 				url: '/contacts/all'
-			},
-			{
-				id: 'who-component',
-				title: 'Who',
-				translate: 'WHO',
-				type: 'item',
-				icon: 'groups',
-				auth: authRoles.user,
-				url: '/who'
-			},
-			{
-				id: 'hemeroteca-logout',
-				title: 'LogOut',
-				translate: 'LogOut',
-				type: 'item',
-				icon: 'exit_to_app',
-				auth: authRoles.user,
-				url: '/logout'
 			}
 		]
 	}
